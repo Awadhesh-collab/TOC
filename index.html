@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Turing Machine Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- LEFT PANEL: Configuration -->
+        <aside class="panel left-panel">
+            <header class="app-header">
+                <h1>Turing Machine</h1>
+                <p>Simulator</p>
+            </header>
+
+            <div class="config-section">
+                <h3>Configuration</h3>
+
+                <div class="input-group">
+                    <label for="example-select">Load Program</label>
+                    <select id="example-select">
+                        <option value="0n1n">0^n 1^n Recognizer</option>
+                        <option value="palindrome">Binary Palindrome</option>
+                        <option value="bin2dec">Binary to Decimal</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="tape-input">Input String</label>
+                    <input type="text" id="tape-input" value="0011" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="machine-details">
+                    <p><strong>States:</strong> <span id="info-states"></span></p>
+                    <p><strong>Alphabet:</strong> <span id="info-alphabet"></span></p>
+                    <p><strong>Start:</strong> <span id="info-start"></span></p>
+                    <p><strong>Accept:</strong> <span id="info-accept"></span></p>
+                </div>
+
+                <button id="btn-load" class="btn primary-btn">Initialize Machine</button>
+            </div>
+        </aside>
+
+        <!-- CENTER PANEL: Simulation Canvas & Controls -->
+        <main class="center-panel">
+            <div id="canvas-container">
+                <canvas id="universe-canvas"></canvas>
+                <div id="result-overlay">
+                    <h2 id="result-text"></h2>
+                </div>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="controls-panel">
+                    <button id="btn-step" class="btn secondary-btn" title="Step Forward">Step</button>
+                    <button id="btn-play" class="btn primary-btn" title="Auto Run">Auto Run</button>
+                    <button id="btn-pause" class="btn secondary-btn" title="Pause" style="display:none;">Pause</button>
+                    <button id="btn-reset" class="btn danger-btn" title="Reset">Reset</button>
+
+                    <div class="speed-control">
+                        <label for="speed-slider">Speed</label>
+                        <input type="range" id="speed-slider" min="1" max="10" value="5">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- RIGHT PANEL: Execution Trace -->
+        <aside class="panel right-panel">
+            <div class="right-panel-header">
+                <h3>Execution Trace</h3>
+                <button id="btn-guide" class="btn secondary-btn" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 4px;">ⓘ Guide</button>
+            </div>
+            <div class="trace-status" id="machine-status">READY</div>
+
+            <div class="trace-current">
+                <div class="trace-row">
+                    <span>Current State:</span>
+                    <strong id="trace-state">-</strong>
+                </div>
+                <div class="trace-row">
+                    <span>Reading Symbol:</span>
+                    <strong id="trace-symbol">-</strong>
+                </div>
+            </div>
+
+            <div class="trace-log-container">
+                <h4>Transition Log</h4>
+                <div class="trace-log" id="trace-log"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Guide Modal -->
+    <div id="guide-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>How to Use</h2>
+                <button id="btn-close-guide" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-content">
+                <ol>
+                    <li>Select a program and input string.</li>
+                    <li>Click "Initialize Machine".</li>
+                    <li>Use "Step" to move one state manually.</li>
+                    <li>Use "Auto Run" to watch execution automatically.</li>
+                    <li>Adjust the Speed slider as needed.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
